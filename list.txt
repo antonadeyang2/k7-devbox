@@ -1,0 +1,26 @@
+Wed Dec 23 16:16:05 UTC 2026
+user antonadeyang2 workspaces is /workspaces
+total 16
+drwxrwxrwx+ 3 codespace root 4096 Dec 23 16:09 .
+drwxr-xrwx+ 4 codespace root 4096 Dec 23 16:09 ..
+drwxrwxrwx+ 2 codespace root 4096 Dec 23 16:09 .devcontainer
+-rw-rw-rw-  1 codespace root   11 Dec 23 16:09 README.md
+-- git folder:
+ls: cannot access '/workspaces/k7-devbox/.git': No such file or directory
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+-- files:
+/workspaces/k7-devbox/README.md
+/workspaces/k7-devbox/.devcontainer/report.sh
+/workspaces/k7-devbox/.devcontainer/probe.sh
+/workspaces/k7-devbox/.devcontainer/devcontainer.json
+/workspaces/k7-devbox/.devcontainer/repos.txt
+-- readme:
+# k7-devbox-- canary search, control then workspace:
+fffffffffffffffffft7k
+fffffffffffffffffft7k
+-- search end
