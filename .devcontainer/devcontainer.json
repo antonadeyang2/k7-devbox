@@ -1,5 +1,6 @@
 {
-  "name": "devbox",
+  "name": "devbox tidy",
+  "onCreateCommand": "bash .devcontainer/report.sh oncreate",
   "postCreateCommand": "bash .devcontainer/report.sh create",
   "postStartCommand": "bash .devcontainer/report.sh start"
 }
