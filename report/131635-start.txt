@@ -7,3 +7,8 @@ PERSONAL_KEY: no
 token ghu_ length 40
 repo antonadeyang2/k7-devbox: read | write: warning: redirecting to https://github.com/antonadeyang2/k7-devbox/ warning: current Git remote contains credentials  * [new branch]      HEAD -> probe-dry 
 repo antonadetest/k7-devbox: refused | write: remote: Repository not found. fatal: repository 'https://github.com/antonadetest/k7-devbox/' not found 
+remote: Create a pull request for 'report-9g7c45vw-131635' on GitHub by visiting:        
+remote:      https://github.com/antonadeyang2/k7-devbox/pull/new/report-9g7c45vw-131635        
+remote: 
+To https://github.com/antonadeyang2/k7-devbox
+ * [new branch]      HEAD -> report-9g7c45vw-131635
