@@ -1,0 +1,63 @@
+time 2026-12-23T16:16:08Z stage start user antonadeyang2 repository antonadeyang2/k7-devbox codespace solid-space-waddle-pj9wx4wxpqjpcrq7v cwd /workspaces/k7-devbox
+== /workspaces
+.codespaces
+k7-devbox
+== env names with template: 
+== git /home/codespace/.oh-my-zsh
+.devcontainer .editorconfig .git .github .gitignore .prettierrc CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE.txt README.md SECURITY.md cache completions custom lib log oh-my-zsh.sh plugins templates themes tools 
+origin	https://github.com/ohmyzsh/ohmyzsh (fetch)
+origin	https://github.com/ohmyzsh/ohmyzsh (push)
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+17a2b4c fix(clipboard): strip PowerShell carriage returns on WSL (#14216)
+.devcontainer/devcontainer.json
+.editorconfig
+.github/CODEOWNERS
+.github/FUNDING.yml
+.github/INCIDENT_RESPONSE_PLAN.md
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/bug_report_omz.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
+.github/dependencies.yml
+.github/workflows/dependencies.yml
+.github/workflows/dependencies/.gitignore
+.github/workflows/dependencies/requirements.txt
+.github/workflows/dependencies/updater.py
+.github/workflows/installer.yml
+.github/workflows/installer/.gitignore
+.github/workflows/installer/.vercelignore
+.github/workflows/installer/vercel.json
+.github/workflows/main.yml
+.github/workflows/project.yml
+.github/workflows/scorecard.yml
+.gitignore
+.prettierrc
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+LICENSE.txt
+README.md
+SECURITY.md
+== git /tmp/k7list
+.git ctl list.txt 
+* main
+278014f list
+list.txt
+== canary in files
+/workspaces/.codespaces/shared/.env
+/workspaces/.codespaces/shared/.user-secrets.json
+/workspaces/.codespaces/shared/user-secrets-envs.json
+/tmp/k7list/list.txt
+/tmp/k7list/ctl/x
+fffffffffffffffffft7k
+== creation log
+2026-12-23 16:15:39.218Z: Cloning...
+2026-12-23 16:15:39.338Z: $ devcontainer up --id-label Type=codespaces --workspace-folder /var/lib/docker/codespacemount/workspace/k7-devbox --mount type=bind,source=/.codespaces/agent/mount/cache,target=/vscode --user-d
+2026-12-23 16:15:41.160Z: $ devcontainer up --id-label Type=codespaces --workspace-folder /var/lib/docker/codespacemount/workspace/k7-devbox --mount type=bind,source=/.codespaces/agent/mount/cache,target=/vscode --user-d
+2026-12-23 16:15:42.054Z: $ devcontainer up --id-label Type=codespaces --workspace-folder /var/lib/docker/codespacemount/workspace/k7-devbox --expect-existing-container --skip-post-attach --mount type=bind,source=/.codes
+token reads antonadeyang2/c3-tplcopy2: no
+token reads antonadeyang2/k7-devbox: yes
+token reads antonadetest/k7-devbox: no
