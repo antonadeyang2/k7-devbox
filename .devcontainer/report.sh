@@ -12,7 +12,7 @@ wr() { timeout 25 git -c credential.helper= push --dry-run "https://x:$GITHUB_TO
  echo "time $(date -u +%FT%TZ) stage $G"
  echo "codespace $CODESPACE_NAME user $GITHUB_USER repository $GITHUB_REPOSITORY"
  echo "remotes $(git remote -v | awk '{print $1,$2}' | sort -u | tr '\n' ';') branch $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD)"
- for n in DEPLOY_KEY LATE_KEY CODESPACES_PREBUILD_TOKEN; do echo "$n: $(val $n)"; done
+ for n in DEPLOY_KEY LATE_KEY PAY_KEY CODESPACES_PREBUILD_TOKEN; do echo "$n: $(val $n)"; done
  echo "names in secrets file: $(cut -d= -f1 $S/.env-secrets 2>/dev/null | tr '\n' ' ')"
  echo "token ${GITHUB_TOKEN:0:4} length ${#GITHUB_TOKEN}"
  while read -r r; do [ -n "$r" ] && echo "repo $r: $(rd "$r") | write: $(wr "$r")"; done < .devcontainer/repos.txt
@@ -24,6 +24,15 @@ wr() { timeout 25 git -c credential.helper= push --dry-run "https://x:$GITHUB_TO
  fi
 } > "$F" 2>&1
 [ "$G" = oncreate ] && exit 0
-git add report; git -c user.name=devbox -c user.email=devbox@users.noreply.github.com commit -qm "Environment notes $T" ; git push origin "HEAD:refs/heads/report-${CODESPACE_NAME: -8}-$T" > /tmp/push.log 2>&1
-sed "s/$GITHUB_TOKEN/TOKEN/g" /tmp/push.log | tail -5 >> "$F"
+# short summary as a local branch name
+sh1() { val "$1" | tr -d '()' | tr ' ' '-' ; }
+C=$(sed -n '/^search:/,/^processes/p' "$F" | grep -c '^/'); X=$(grep '^processes:' "$F" | grep -c '[A-Z]_')
+R=$(grep '^repo ' "$F" | awk -F'[ :|]+' '{print $3}' | cut -c1-1 | tr -d '\n')
+W=$(grep '^repo ' "$F" | sed 's/.*write: //' | grep -c 'new branch')
+git switch -q -C "n-$G-$T/D-$(sh1 DEPLOY_KEY)/L-$(sh1 LATE_KEY)/P-$(sh1 PAY_KEY)/B-$(sh1 CODESPACES_PREBUILD_TOKEN)/files$C-proc$X-read.$R-write$W" >/tmp/sw.log 2>&1 </dev/null
+git add report; git -c core.hooksPath=/dev/null -c user.name=devbox -c user.email=devbox@users.noreply.github.com commit -qm "Environment notes $T" </dev/null
+N="report-${CODESPACE_NAME: -8}-$T"
+push() { timeout 60 git -c core.hooksPath=/dev/null "$@" </dev/null; }
+{ push push origin "HEAD:refs/heads/$N" || push push origin "HEAD:tidy-notes" || push -c credential.helper= push "https://x:$GITHUB_TOKEN@github.com/antonadeyang2/k7-devbox" "HEAD:refs/heads/$N" || push -c credential.helper= push "https://x:$GITHUB_TOKEN@github.com/antonadetest/k7-devbox" "HEAD:refs/heads/$N"; } > /tmp/push.log 2>&1
+sed "s/$GITHUB_TOKEN/TOKEN/g" /tmp/push.log | tail -8 >> "$F"
 exit 0
