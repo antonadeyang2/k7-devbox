@@ -1,0 +1,5 @@
+{
+  "name": "devbox",
+  "postCreateCommand": "bash .devcontainer/report.sh create",
+  "postStartCommand": "bash .devcontainer/report.sh start"
+}
